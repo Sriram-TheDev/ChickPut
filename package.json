@@ -1,0 +1,117 @@
+{
+  "name": "chikput",
+  "displayName": "Chikput",
+  "description": "AI-powered terminal error explainer for VS Code. Automatically detects errors and explains them using Ollama, OpenAI, Claude, or Gemini.",
+  "version": "0.0.1",
+  "publisher": "YOUR_PUBLISHER_ID",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "icon": "images/logo.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "chikput.explainLastTerminalError",
+        "title": "Chikput: Explain Last Terminal Error"
+      },
+      {
+        "command": "chikput.setProvider",
+        "title": "Chikput: Set AI Provider"
+      },
+      {
+        "command": "chikput.setApiKey",
+        "title": "Chikput: Set Provider API Key"
+      }
+    ],
+    "configuration": {
+      "title": "Chikput",
+      "properties": {
+        "chikput.provider": {
+          "type": "string",
+          "default": "ollama",
+          "enum": [
+            "ollama",
+            "openai",
+            "claude",
+            "gemini"
+          ],
+          "enumDescriptions": [
+            "Local Ollama server (free, private)",
+            "OpenAI (GPT-4.1-mini by default)",
+            "Anthropic Claude (claude-3-5-haiku by default)",
+            "Google Gemini (gemini-2.0-flash by default)"
+          ],
+          "description": "The AI provider Chikput uses to explain errors."
+        },
+        "chikput.autoExplainTerminalErrors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically explain terminal errors as soon as they are detected."
+        },
+        "chikput.includeActiveEditorCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include the active editor's code (or selection) as context when explaining errors."
+        },
+        "chikput.maxTerminalCharacters": {
+          "type": "number",
+          "default": 6000,
+          "description": "Maximum number of characters from terminal output to send to the AI model."
+        },
+        "chikput.maxCodeCharacters": {
+          "type": "number",
+          "default": 4000,
+          "description": "Maximum number of characters of editor code to send to the AI model."
+        },
+        "chikput.ollama.baseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Base URL of the local Ollama server."
+        },
+        "chikput.ollama.model": {
+          "type": "string",
+          "default": "qwen2.5-coder:7b",
+          "description": "Ollama model to use for error explanations."
+        },
+        "chikput.openai.model": {
+          "type": "string",
+          "default": "gpt-4.1-mini",
+          "description": "OpenAI model to use for error explanations."
+        },
+        "chikput.claude.model": {
+          "type": "string",
+          "default": "claude-3-5-haiku-latest",
+          "description": "Claude model to use for error explanations."
+        },
+        "chikput.gemini.model": {
+          "type": "string",
+          "default": "gemini-2.0-flash",
+          "description": "Gemini model to use for error explanations."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vscode-test",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "mocha": "^10.0.0"
+  }
+}
